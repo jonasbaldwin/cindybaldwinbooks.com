@@ -1,0 +1,8 @@
+.git
+.github
+.idea
+backup
+public
+temp
+.DS_Store
+.hugo_build.lock
