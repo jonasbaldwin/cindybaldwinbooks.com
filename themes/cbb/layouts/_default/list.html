@@ -3,11 +3,13 @@
 
         {{ range .Pages.ByPublishDate.Reverse }}
         <div class="clear book-info-summary">
+            {{ if .Params.bookThumbnail }}
             <div class="book-info">
                 <a  href="{{ .RelPermalink }}">
                     <img src="{{.Params.bookThumbnail}}" class="book-img" />
                 </a>
             </div>
+            {{ end }}
             <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
             <p>{{ .Summary }}</p>
         </div>

@@ -1,8 +1,10 @@
 {{ range where .Site.Pages ".Type" "book" }}
-  {{$hcRelease := (time .Params.hc_release_date) }}
   <div>
     <h3 class="title">{{.Title}}</h3>
-    <p>released: {{ $hcRelease.Month }}  {{ $hcRelease.Day }}, {{ $hcRelease.Year }}</p>
+    {{ with .Params.hc_release_date | default .Params.pb_release_date }}
+    {{ $release := time . }}
+    <p>released: {{ $release.Month }}  {{ $release.Day }}, {{ $release.Year }}</p>
+    {{ end }}
     <p>ISBN: {{ .Params.isbn }}</p>
     <h4>summary</h4>
     {{.Params.book_summary}}
